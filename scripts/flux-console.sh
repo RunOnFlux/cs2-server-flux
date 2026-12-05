@@ -35,7 +35,7 @@ while [ "${waited}" -lt "${limit}" ]; do
   if [ -f "${log}" ] && [ "$(wc -c <"${log}")" -gt "${before}" ]; then
     # FLUX_CONSOLE_UNTIL: a line that ends the answer (`status` ends with "#end"): wait for it.
     if [ -n "${FLUX_CONSOLE_UNTIL:-}" ]; then
-      until tail -c +$((before + 1)) "${log}" | grep -qF "${FLUX_CONSOLE_UNTIL}" || [ "${waited}" -ge "${limit}" ]; do
+      until grep -qF "${FLUX_CONSOLE_UNTIL}" < <(tail -c +$((before + 1)) "${log}") || [ "${waited}" -ge "${limit}" ]; do
         sleep 0.2
         waited=$((waited + 1))
       done
